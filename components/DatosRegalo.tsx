@@ -1,11 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 type DatosRegaloProps = { entidad: string; titular: string; cuenta: string };
 
 export default function DatosRegalo({ entidad, titular, cuenta }: DatosRegaloProps) {
-  const campoCuenta = useRef<HTMLInputElement>(null);
   const [aviso, setAviso] = useState("");
   const numero = cuenta.replace(/\s/g, "");
 
@@ -14,9 +13,7 @@ export default function DatosRegalo({ entidad, titular, cuenta }: DatosRegaloPro
       await navigator.clipboard.writeText(numero);
       setAviso("Número de cuenta copiado.");
     } catch {
-      campoCuenta.current?.focus();
-      campoCuenta.current?.select();
-      setAviso("Seleccionamos el número para que puedas copiarlo manualmente.");
+      setAviso("Puedes seleccionar el número y copiarlo manualmente.");
     }
   }
 
@@ -26,11 +23,15 @@ export default function DatosRegalo({ entidad, titular, cuenta }: DatosRegaloPro
         <div><dt>Entidad</dt><dd>{entidad || "Por indicar"}</dd></div>
         <div><dt>Titular</dt><dd>{titular || "Por indicar"}</dd></div>
       </dl>
-      <label htmlFor="regalo-cuenta">Número de cuenta</label>
-      <div className="regalo-cuenta">
-        <input id="regalo-cuenta" ref={campoCuenta} value={cuenta} readOnly placeholder="Por indicar" />
-        <button type="button" onClick={copiarCuenta} disabled={!numero} aria-label="Copiar número de cuenta">Copiar</button>
-      </div>
+      {numero && (
+        <div>
+          <p className="regalo-cuenta-titulo">Número de cuenta</p>
+          <div className="regalo-cuenta">
+            <span className="regalo-numero">{cuenta}</span>
+            <button type="button" onClick={copiarCuenta} aria-label="Copiar número de cuenta">Copiar</button>
+          </div>
+        </div>
+      )}
       <div role="status">{aviso}</div>
     </div>
   );

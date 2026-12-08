@@ -536,7 +536,7 @@ section[id] {
 }
 
 .regalo-datos dt,
-.regalo-datos label {
+.regalo-cuenta-titulo {
   font-size: .875rem;
   font-weight: 600;
 }
@@ -547,26 +547,24 @@ section[id] {
 
 .regalo-cuenta {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: .45rem;
   margin-top: .35rem;
 }
 
-.regalo-cuenta input {
-  flex: 1 1 13rem;
+.regalo-numero {
+  flex: 1 1 12rem;
   min-width: 0;
-  border-bottom: 1px solid #d5c6aa;
-  padding: .45rem .15rem;
+  overflow-wrap: anywhere;
+  user-select: text;
+  font-variant-numeric: tabular-nums;
 }
 
 .regalo-cuenta button {
   border: 1px solid #d5c6aa;
   color: inherit;
   padding: .45rem .75rem;
-}
-
-.regalo-cuenta button:disabled {
-  opacity: .55;
 }
 
 .regalo-datos [role="status"]:not(:empty) {
