@@ -8,7 +8,7 @@ function doPost(e) {
     const properties = PropertiesService.getScriptProperties();
     const secret = properties.getProperty('GOOGLE_SHEETS_SECRET');
     if (!secret || data.secret !== secret) return json({ok: false, error: 'Secreto incorrecto.'});
-    if (!['append', 'read', 'update'].includes(data.action)) return json({ok: false, error: 'Acción no disponible. Publica una nueva versión de Apps Script.'});
+    if (!['append', 'read', 'update', 'delete'].includes(data.action)) return json({ok: false, error: 'Acción no disponible. Publica una nueva versión de Apps Script.'});
     if (data.action === 'append' && (!Array.isArray(data.rows) || data.rows.length < 1 || data.rows.length > 2)) return json({ok: false, error: 'Filas no válidas.'});
     lock = LockService.getScriptLock();
     lock.waitLock(20000);
@@ -19,6 +19,17 @@ function doPost(e) {
       sheet.setFrozenRows(1);
       sheet.getRange('A1:H1').setFontWeight('bold').setBackground('#9b6b45').setFontColor('#ffffff');
       sheet.setColumnWidths(1, 8, 180);
+    }
+    if (data.action === 'delete') {
+      const original = data.original;
+      const index = Number(original && original.id);
+      if (!Number.isInteger(index) || index < 2 || index > sheet.getLastRow()) return json({ok:false,error:'La persona ya no existe. Recarga la página.'});
+      const current = sheet.getRange(index,1,1,8).getValues()[0];
+      const expected = [original.fecha,original.nombre,original.tipo,original.asiste?'Sí':'No',original.necesita_bus?'Sí':'No',original.alergias||'',original.observaciones||'',original.grupo_id];
+      if (current.some((v,i)=>JSON.stringify(v)!==JSON.stringify(expected[i]))) return json({ok:false,error:'La fila cambió. Recarga antes de borrar.'});
+      sheet.deleteRow(index);
+      SpreadsheetApp.flush();
+      data.action = 'read';
     }
     if (data.action === 'read') {
       const values = sheet.getLastRow() > 1 ? sheet.getRange(2, 1, sheet.getLastRow() - 1, 8).getValues() : [];

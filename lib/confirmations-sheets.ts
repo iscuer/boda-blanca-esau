@@ -5,7 +5,7 @@ export type { Confirmation } from "./confirmation";
 
 export type SavedConfirmation = Confirmation & { id: string; fecha: string };
 
-async function sheetsRequest(action: "append" | "read" | "update", rows?: Confirmation[], update?: { original: SavedConfirmation; updated: Confirmation }) {
+async function sheetsRequest(action: "append" | "read" | "update" | "delete", rows?: Confirmation[], update?: { original: SavedConfirmation; updated?: Confirmation }) {
   const url = process.env.GOOGLE_SHEETS_WEB_APP_URL;
   const secret = process.env.GOOGLE_SHEETS_SECRET;
   if (!url || !secret) throw new Error("Falta configurar Google Sheets en el servidor.");
@@ -49,6 +49,12 @@ export async function updateConfirmation(original: SavedConfirmation, updated: C
 
 export async function readConfirmations(): Promise<SavedConfirmation[]> {
   const result = await sheetsRequest("read");
+  if (!Array.isArray(result.rows)) throw new Error("Respuesta de Google Sheets no válida.");
+  return result.rows.reverse();
+}
+
+export async function deleteConfirmation(original: SavedConfirmation): Promise<SavedConfirmation[]> {
+  const result = await sheetsRequest("delete", undefined, { original });
   if (!Array.isArray(result.rows)) throw new Error("Respuesta de Google Sheets no válida.");
   return result.rows.reverse();
 }
