@@ -1,7 +1,7 @@
 type Hotel = { nombre: string; zona: string; url: string };
 
 export const fechaBoda = {
-  iso: "2027-06-19T13:00:00+02:00",
+  iso: "2027-06-19T12:30:00+02:00",
   fecha: "19 de junio de 2027",
   hora: "12:30 h",
 };

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Triptico from "@/components/Triptico";
 import RsvpForm from "@/components/RsvpForm";
 import DatosRegalo from "@/components/DatosRegalo";
+import CuentaAtras from "@/components/CuentaAtras";
 import { boda, fechaBoda } from "./boda";
 import panorama from "@/public/invitacion/panorama.webp";
 import colegial from "@/public/invitacion/colegial.webp";
@@ -51,6 +52,7 @@ export default function Home() {
       <section id="mensajes" tabIndex={-1} className="boda-section" aria-labelledby="titulo-mensajes">
         <h2 id="titulo-mensajes">Para vosotros</h2>
         <p>{boda.mensaje}</p>
+        <CuentaAtras hasta={fechaBoda.iso} />
       </section>
       <section id="talavera" tabIndex={-1} className="boda-section" aria-labelledby="titulo-talavera">
         <h2 id="titulo-talavera">Lugares en Talavera</h2>
