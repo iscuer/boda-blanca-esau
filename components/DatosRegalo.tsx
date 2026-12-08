@@ -22,7 +22,6 @@ export default function DatosRegalo({ entidad, titular, cuenta }: DatosRegaloPro
 
   return (
     <div className="regalo-datos">
-      <h3>Datos para el regalo</h3>
       <dl>
         <div><dt>Entidad</dt><dd>{entidad || "Por indicar"}</dd></div>
         <div><dt>Titular</dt><dd>{titular || "Por indicar"}</dd></div>
