@@ -19,6 +19,9 @@ export const boda = {
   regalo: {
     texto: "Nos casamos nosotros, pero la mejor parte sois vosotros. Vuestra presencia es el mejor regalo. Si además queréis ayudarnos con nuestro proyecto en común, podéis hablar con nosotros.",
     enlace: "",
+    entidad: "",
+    titular: "",
+    cuenta: "",
   },
   mensaje: "Hoy celebramos el amor, pero también la suerte de teneros cerca. Este día no tendría sentido sin las personas que nos han traído hasta aquí.",
   lugares: [

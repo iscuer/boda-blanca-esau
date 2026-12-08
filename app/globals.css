@@ -525,6 +525,67 @@ section[id] {
   margin-top: 1rem;
 }
 
+.regalo-datos {
+  margin: 1.25rem auto 0;
+  padding: clamp(.85rem, 3vw, 1.3rem);
+  border: .22rem double #997539;
+  background: #fcf8ef;
+  color: #173f79;
+  text-align: left;
+}
+
+.regalo-datos h3 {
+  margin-bottom: .85rem;
+  font: italic 1.5rem Georgia, serif;
+  color: #865b16;
+}
+
+.regalo-datos dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .75rem;
+  margin-bottom: .85rem;
+}
+
+.regalo-datos dt,
+.regalo-datos label {
+  font-weight: 600;
+}
+
+.regalo-datos dd {
+  overflow-wrap: anywhere;
+}
+
+.regalo-cuenta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-top: .35rem;
+}
+
+.regalo-cuenta input {
+  flex: 1 1 13rem;
+  min-width: 0;
+  border: 1px solid #cdbb9e;
+  padding: .5rem;
+}
+
+.regalo-cuenta button {
+  border: 1px solid #173f79;
+  background: #173f79;
+  color: white;
+  padding: .45rem .75rem;
+}
+
+.regalo-cuenta button:disabled {
+  opacity: .55;
+}
+
+.regalo-datos [role="status"]:not(:empty) {
+  margin-top: .55rem;
+  font-size: .9rem;
+}
+
 @media (max-width: 600px) {
   .mensajes-grid,
   .fotos-grid {

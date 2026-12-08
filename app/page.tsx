@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Triptico from "@/components/Triptico";
 import RsvpForm from "@/components/RsvpForm";
+import DatosRegalo from "@/components/DatosRegalo";
 import { boda, fechaBoda } from "./boda";
 import panorama from "@/public/invitacion/panorama.webp";
 import colegial from "@/public/invitacion/colegial.webp";
@@ -82,6 +83,7 @@ export default function Home() {
       <section id="regalo" tabIndex={-1} className="boda-section regalo" aria-labelledby="titulo-regalo">
         <h2 id="titulo-regalo">Regalo de boda</h2>
         <p>{boda.regalo.texto || "El detalle del regalo está pendiente."}</p>
+        <DatosRegalo entidad={boda.regalo.entidad} titular={boda.regalo.titular} cuenta={boda.regalo.cuenta} />
         {boda.regalo.enlace && <a href={boda.regalo.enlace}>Ver información del regalo</a>}
       </section>
       <section id="confirmacion" tabIndex={-1} className="boda-section triptico-confirmacion">
