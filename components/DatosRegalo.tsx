@@ -23,15 +23,11 @@ export default function DatosRegalo({ entidad, titular, cuenta }: DatosRegaloPro
         <div><dt>Entidad</dt><dd>{entidad || "Por indicar"}</dd></div>
         <div><dt>Titular</dt><dd>{titular || "Por indicar"}</dd></div>
       </dl>
-      {numero && (
-        <div>
-          <p className="regalo-cuenta-titulo">Número de cuenta</p>
-          <div className="regalo-cuenta">
-            <span className="regalo-numero">{cuenta}</span>
-            <button type="button" onClick={copiarCuenta} aria-label="Copiar número de cuenta">Copiar</button>
-          </div>
-        </div>
-      )}
+      <p className="regalo-cuenta-titulo">Número de cuenta</p>
+      <div className="regalo-cuenta">
+        <span className="regalo-numero">{numero ? cuenta : "—"}</span>
+        <button type="button" onClick={copiarCuenta} disabled={!numero} aria-label="Copiar número de cuenta">Copiar</button>
+      </div>
       <div role="status">{aviso}</div>
     </div>
   );

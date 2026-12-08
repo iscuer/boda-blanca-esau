@@ -535,9 +535,12 @@ section[id] {
   margin-bottom: .85rem;
 }
 
-.regalo-datos dt,
-.regalo-cuenta-titulo {
+.regalo-datos dt {
   font-size: .875rem;
+  font-weight: 600;
+}
+
+.regalo-cuenta-titulo {
   font-weight: 600;
 }
 
@@ -558,6 +561,7 @@ section[id] {
   min-width: 0;
   overflow-wrap: anywhere;
   user-select: text;
+  font-size: 1.2rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -565,6 +569,10 @@ section[id] {
   border: 1px solid #d5c6aa;
   color: inherit;
   padding: .45rem .75rem;
+}
+
+.regalo-cuenta button:disabled {
+  opacity: .55;
 }
 
 .regalo-datos [role="status"]:not(:empty) {
