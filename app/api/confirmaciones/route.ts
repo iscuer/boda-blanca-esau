@@ -31,7 +31,17 @@ export async function POST(request: Request) {
     } else if (asiste && body.llevaNinos === false) {
       infoNinos = "Niños: no.";
     }
-    const observaciones = [infoNinos, clean(body.observaciones, 1000 - infoNinos.length - (infoNinos ? 1 : 0))]
+    const minAsistentes = 1 + (body.tieneAcompanante === true ? 1 : 0) +
+      (asiste && body.llevaNinos === true ? body.cantidadNinos : 0);
+    const total = body.totalAsistentes;
+    if (total !== undefined && (!Number.isSafeInteger(total) ||
+      (asiste ? total < minAsistentes || (body.tieneAcompanante !== true && total !== minAsistentes) : total !== 0))) {
+      return Response.json({ error: "Revisa el total de personas, incluidos los niños." }, { status: 400 });
+    }
+
+    const resumen = [asiste && total !== undefined ? `Total de asistentes de la invitación: ${total}.` : "", infoNinos]
+      .filter(Boolean).join("\n");
+    const observaciones = [resumen, clean(body.observaciones, 1000 - resumen.length - (resumen ? 1 : 0))]
       .filter(Boolean).join("\n") || null;
 
     const grupoId = crypto.randomUUID();

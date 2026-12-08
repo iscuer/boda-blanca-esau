@@ -6,8 +6,8 @@ import { boda, fechaBoda } from "@/app/boda";
 
 const apartados = [
   { id: "enlace", nombre: "El enlace" },
-  { id: "mensajes", nombre: "Mensajes" },
-  { id: "fotos", nombre: "Fotos" },
+  { id: "mensajes", nombre: "Para vosotros" },
+  { id: "talavera", nombre: "Lugares en Talavera" },
   { id: "hoteles", nombre: "Hoteles" },
   { id: "regalo", nombre: "Regalo" },
   { id: "confirmacion", nombre: "Asistencia" },

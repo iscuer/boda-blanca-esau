@@ -59,6 +59,9 @@ export default function RsvpForm() {
         alergias,
         observaciones,
         tieneAcompanante,
+        totalAsistentes: asiste === "si"
+          ? tieneAcompanante ? Number(form.get("totalAsistentes")) : 1 + (llevaNinos ? cantidadNinos : 0)
+          : 0,
         llevaNinos: asiste === "si" && llevaNinos,
         cantidadNinos: asiste === "si" && llevaNinos ? cantidadNinos : 0,
         edadesNinos: form.getAll("edadNino").map(Number),
@@ -203,7 +206,7 @@ export default function RsvpForm() {
 
           <div>
             <label className="mb-3 block text-sm">
-              ¿Vendrás acompañado/a?
+              ¿Vendrás con algún otro adulto?
             </label>
 
             <div className="flex gap-8">
@@ -237,14 +240,20 @@ export default function RsvpForm() {
             <div className="border-t border-neutral-300 pt-10">
 
               <p className="mb-8 font-serif text-3xl">
-                Tu acompañante
+                Las personas de tu invitación
               </p>
 
               <div className="space-y-10">
 
+                <label className="grid gap-2 text-sm">
+                  ¿Cuántas personas asistiréis en total?
+                  <span>Inclúyete y cuenta también a los niños. Si venís seis de la familia, escribe 6.</span>
+                  <input name="totalAsistentes" type="number" min={2 + (llevaNinos ? cantidadNinos : 0)} step={1} required className="w-full border-b border-neutral-400 bg-transparent px-1 py-2" />
+                </label>
+
                 <div>
                   <label className="mb-2 block text-sm">
-                    Nombre y apellidos del acompañante
+                    Nombre y apellidos de un acompañante adulto
                   </label>
 
                   <input

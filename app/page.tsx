@@ -16,15 +16,10 @@ export default function Home() {
           <Image src={panorama} alt="" preload sizes="(max-width: 72rem) 95vw, 70rem" />
         </>}
         izquierda={
-          <section className="invitacion-panel invitacion-historia" aria-labelledby="titulo-historia">
-            <h2 id="titulo-historia">Nuestra historia</h2>
+          <div className="invitacion-panel invitacion-historia">
             <Image src={colegial} alt="" sizes="(max-width: 48rem) 80vw, 22rem" />
             <p>Entre la brisa de Cádiz, el azahar de Sevilla y la solera de Talavera, hemos decidido unir nuestros caminos.</p>
-            <div className="invitacion-enlaces">
-              <a href="#mensajes">Leer nuestros mensajes</a>
-              <a href="#fotos">Ver el álbum</a>
-            </div>
-          </section>
+          </div>
         }
         derecha={
           <section className="invitacion-panel invitacion-asistencia" aria-labelledby="titulo-asistencia">
@@ -53,29 +48,21 @@ export default function Home() {
             </div>
           </section>
       <section id="mensajes" tabIndex={-1} className="boda-section" aria-labelledby="titulo-mensajes">
-        <h2 id="titulo-mensajes">Unas palabras nuestras</h2>
-        <div className="mensajes-grid">
-          {boda.mensajes.map(({ autor, texto }) => (
-            <article key={autor}>
-              <h3>{autor}</h3>
-              <p>{texto || "Mensaje pendiente."}</p>
-            </article>
-          ))}
-        </div>
+        <h2 id="titulo-mensajes">Para vosotros</h2>
+        <p>{boda.mensaje}</p>
       </section>
-      <section id="fotos" tabIndex={-1} className="boda-section" aria-labelledby="titulo-fotos">
-        <h2 id="titulo-fotos">Nuestro álbum</h2>
-        <div className="fotos-grid">
-          {boda.fotos.map(({ src, alt }, index) => (
-            <figure key={src || index} className="foto">
-              {src ? (
-                <Image src={src} alt={alt} fill sizes="(max-width: 600px) 90vw, 30vw" />
-              ) : (
-                <span>Foto pendiente</span>
-              )}
-            </figure>
-          ))}
-        </div>
+      <section id="talavera" tabIndex={-1} className="boda-section" aria-labelledby="titulo-talavera">
+        <h2 id="titulo-talavera">Lugares en Talavera</h2>
+        {boda.lugares.map(({ titulo, sitios }) => (
+          <div key={titulo} className="mt-6">
+            <h3 className="font-serif text-2xl">{titulo}</h3>
+            <ul className="hoteles-lista mt-2">
+              {sitios.map(({ nombre, detalle, url }) => (
+                <li key={nombre}><a href={url}>{nombre}</a><p className="mx-auto">{detalle}</p></li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
       <section id="hoteles" tabIndex={-1} className="boda-section" aria-labelledby="titulo-hoteles">
         <h2 id="titulo-hoteles">Dónde alojarse</h2>
